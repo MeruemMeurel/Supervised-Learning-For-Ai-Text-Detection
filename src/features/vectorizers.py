@@ -6,8 +6,8 @@ def build_count_vectorizer():
 def build_word_tfidf_vectorizer():
     return TfidfVectorizer()
 
-def builf_ngram_tfidf_vectorizer():
-    return TfidfVectorizer(analyzer='word')
+def build_ngram_tfidf_vectorizer():
+    return TfidfVectorizer(analyzer='word',ngram_range=(2,3))
 
 def build_char_tfidf_vectorizer():
     return TfidfVectorizer(analyzer='char')
