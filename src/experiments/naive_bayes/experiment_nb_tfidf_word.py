@@ -1,9 +1,8 @@
-from sklearn.feature_extraction.text import TfidfVectorizer
-
 from src.config.paths import TRAIN_FILE, DEV_FILE
 from src.data.utils import load_jsonl,extract_texts_and_labels
 from src.models.train import train_multinomial_naive_bayes
 from src.evaluation.metrics import compute_accuracy
+from src.features.vectorizers import build_count_vectorizer
 
 def main():
     train_set = load_jsonl(TRAIN_FILE)
