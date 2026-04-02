@@ -19,10 +19,10 @@ def main():
     model = train_multinomial_naive_bayes(x_train_vector, y_train)
 
     y_pred = model.predict(x_dev_vector)
-    accuracy = compute_accuracy(y_pred, y_dev)
+    accuracy = compute_accuracy(y_dev, y_pred)
 
     print("-"*80)
-    print("Experiment: Naive Bayes with CounterVector")
+    print("Experiment: Naive Bayes with Count Vector")
     print("-"*80)
     print(f"Train set size: {x_train_vector.shape[0]}")
     print(f"Dev set size: {x_dev_vector.shape[0]}")
