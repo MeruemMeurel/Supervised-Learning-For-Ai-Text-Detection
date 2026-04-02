@@ -4,13 +4,7 @@ from pathlib import Path
 from statistics import mean,median
 
 from src.data.utils import load_jsonl
-
-
-ROOT_DIR = Path(__file__).resolve().parents[2]
-DATA_DIR = ROOT_DIR / "data" / "raw"
-
-TRAIN_FILE = DATA_DIR / "subtaskA_train_monolingual.jsonl"
-DEV_FILE = DATA_DIR / "subtaskA_dev_monolingual.jsonl"
+from src.config.paths import DATA_DIR, ROOT_DIR, TRAIN_FILE, DEV_FILE
 
 
 def describe_dataset(name: str, records: list[dict]):
