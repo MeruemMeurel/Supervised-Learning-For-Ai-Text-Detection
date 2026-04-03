@@ -13,7 +13,6 @@ def main():
     x_train, y_train = extract_texts_and_labels(train_set)
     x_dev, y_dev = extract_texts_and_labels(dev_set)
 
-    print("Building vectorizer...")
     vectorizer = build_char_tfidf_vectorizer()
     print("Vectorizing data...")
     x_train_vector = vectorizer.fit_transform(x_train)

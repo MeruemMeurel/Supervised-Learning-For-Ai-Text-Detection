@@ -8,25 +8,21 @@ def main():
     print("Loading data...")
     train_set = load_jsonl(TRAIN_FILE)
     dev_set = load_jsonl(DEV_FILE)
-    print("Loaded datasets")
 
+    print("Extracting texts and labels...")
     x_train, y_train = extract_texts_and_labels(train_set)
     x_dev, y_dev = extract_texts_and_labels(dev_set)
 
-    print("Extracted texts and labels")
-    print("Building vectorizer...")
-
     vectorizer = build_char_tfidf_vectorizer()
-    print("Transforming datasets...")
+    print("Vectorizing data...")
     x_train_vector = vectorizer.fit_transform(x_train)
     x_dev_vector = vectorizer.transform(x_dev)
-    print("Datasets tranformed")
 
     print("Training model...")
     model = train_multinomial_naive_bayes(x_train_vector, y_train)
-    print("Predicting results...")
+    print("Predicting...")
     y_pred = model.predict(x_dev_vector)
-    print("Evaluating accuracy...")
+    print("Evaluating model...")
     accuracy = compute_accuracy(y_dev, y_pred)
 
     print("-" * 80)
