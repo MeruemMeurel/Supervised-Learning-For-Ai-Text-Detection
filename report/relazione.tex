@@ -1,0 +1,171 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{caption}
+
+\usepackage{amsmath}
+
+\usepackage[hidelinks]{hyperref}
+
+\title{Rilevamento di testo generato da LLM\\
+\large Replica parziale di esperimenti statistici su SemEval-2024 Task 8}
+\author{Manuel Mauro}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduzione}
+Questo progetto è stato realizzato come esame finale del corso di Intelligenza Artificiale.
+L'obbiettivo è la rilevazione di testi scritti da modelli linguistici, sulla base degli esperimenti descritti da Urlana et al. 2024 \cite{urlana2024}.
+In particolare il lavoro è concentrato solo sul \textit{Subtask A monolingual}, ovvero la classificazione binaria tra testi \textit{machine-generated} e \textit{human-written}.
+
+Rispetto al paper di riferimento \cite{urlana2024}, sono stati sperimentati solo due modelli classici di classificazione testuale, \textbf{Naive Bayes} e \textbf{Perceptron}, sostituendo dunque la \textit{Logistic Regression} presente sul paper originale con il Perceptron.
+
+
+\section{Dataset e impostazione sperimentale}
+
+È stato utilizzato il dataset ufficiale del \textit{SemEval-2024 Task 8} \cite{semeval2024}, limitatamente al
+\textit{Subtask A monolingual}. Gli esperimenti sono stati eseguiti sugli split ufficiali
+di \textit{train} e \textit{development}, seguendo le indicazioni del paper \cite{urlana2024}.
+
+La metrica utilizzata per il confronto è l'\textbf{accuracy} dei modelli trattati sul development set.
+
+Sono stati testati due modelli:
+\begin{itemize}
+    \item Multinomial Naive Bayes
+    \item Perceptron
+\end{itemize}
+
+Per gli esperimenti con Naive Bayes è stato utilizzato \texttt{MultinomialNB}, una scelta standard per la classificazione di testi rappresentati tramite conteggi di parole o vettori TF-IDF \cite{sklearn_mnb}.
+
+Per ciascun modello sono state considerate quattro rappresentazioni del testo:
+\begin{itemize}
+    \item Count Vectorizer
+    \item Word TF-IDF
+    \item Word n-gram TF-IDF
+    \item Character TF-IDF
+\end{itemize}
+
+Nel caso delle feature a caratteri e degli n-gram, alcuni dettagli implementativi
+non sono completamente specificati nel paper; di conseguenza, i risultati ottenuti
+sono da intendersi come una replica \textit{analoga} ma non necessariamente identica.
+
+\section{Implementazione}
+
+Il progetto è stato sviluppato in Python con \texttt{scikit-learn}.
+Il codice è stato organizzato in modo modulare, separando:
+\begin{itemize}
+    \item caricamento del dataset;
+    \item costruzione dei vettorizzatori;
+    \item addestramento dei modelli;
+    \item valutazione;
+    \item script dei singoli esperimenti.
+\end{itemize}
+
+Questa struttura ha permesso di riutilizzare la stessa pipeline variando soltanto
+il tipo di feature e il classificatore in ciascun esperimento.
+
+\section{Risultati}
+
+La Tabella~\ref{tab:results} mira a riprodurre risultati analoghi a quelli della Tabella 2 in Urlana et al. \cite{urlana2024} e riassume i risultati sperimentali ottenuti sul development set.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{4}{c}{\textbf{Subtask A (Monolingual)}} \\
+\cmidrule(lr){2-5}
+\textbf{Models} & \textbf{Count} & \textbf{Word} & \textbf{N-gram} & \textbf{Character} \\
+\midrule
+Paper Naive Bayes & 0.5060 & 0.5200 & 0.5680 & 0.5990 \\
+My Naive Bayes    & 0.5064 & 0.5428 & 0.5738 & 0.5932 \\
+My Perceptron     & 0.6120 & 0.5856 & 0.6686 & 0.6700 \\
+\bottomrule
+\end{tabular}
+\caption{Accuracy sul development set per il Subtask A monolingual.}
+\label{tab:results}
+\end{table}
+
+Per visualizzare meglio il compromesso tra accuratezza e dimensionalità delle feature,
+è stato inoltre costruito il grafico in Figura~\ref{fig:tradeoff}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{images/accuracy_vs_features.png}
+    \caption{Compromesso tra accuratezza e numero di feature.}
+    \label{fig:tradeoff}
+\end{figure}
+
+L’asse del numero di feature in Figura~\ref{fig:tradeoff} è in scala logaritmica, così da rendere leggibili le differenze fra dati in ordini di grandezza molto distinti.
+
+\section{Discussione}
+
+I risultati mostrano che le rappresentazioni più accurate sono quelle basate su
+\textbf{n-gram di parole} e su \textbf{caratteri}. In particolare, per il Perceptron
+la configurazione migliore è risultata essere \textit{Character TF-IDF}, con accuracy pari a 0.6700,
+seguita molto da vicino da \textit{Word n-gram TF-IDF} con accuracy pari a 0.6686.
+
+Per Naive Bayes, i risultati ottenuti sono complessivamente vicini a quelli riportati nel paper \cite{urlana2024}.
+Questo suggerisce che la replica degli esperimenti è riuscita in modo soddisfacente, pur in presenza
+di alcune ambiguità nei dettagli di preprocessing e configurazione delle feature.
+
+Un'osservazione interessante ottenuta riguarda il rapporto tra prestazioni e dimensionalità, come osservabile in Figura~\ref{fig:tradeoff}:
+\textit{Word n-gram TF-IDF} raggiunge risultati molto alti ma richiede un numero enorme di feature,
+mentre \textit{Character TF-IDF} ottiene prestazioni molto vicine ma con una rappresentazione
+molto più compatta.
+
+\section{Conclusioni}
+In questo lavoro è stata realizzata una replica, seppur semplificata, di una parte degli esperimenti statistici del \textit{SemEval-2024 Task 8 \cite{semeval2024}} sull'argomento della rilevazione di testo generato da \textit{Large Language Models}.
+I risultati ottenuti sono conferma che anche modelli classici/statistici possono raggiungere prestazioni interessanti in questo ambito, se combinati a delle rappresentazioni testuali adeguate.
+
+Tra le varie configurazioni sperimentate, le feature basate su 
+
+In questo lavoro è stata realizzata una replica semplificata di una parte degli esperimenti
+statistici del SemEval-2024 Task 8 sul problema del rilevamento di testo generato da LLM.
+I risultati ottenuti confermano che anche modelli classici, se combinati con rappresentazioni
+testuali adeguate, possono raggiungere prestazioni interessanti.
+
+Tra le configurazioni testate, le feature basate su \textit{Char TF-IDF} e su \textit{Word n-gram TF-IDF} si sono
+rivelate le più efficaci. Il Perceptron, inoltre, ha mostrato prestazioni superiori rispetto
+a Naive Bayes in tutte le configurazioni più forti.
+
+\begin{thebibliography}{9}
+
+\bibitem{urlana2024}
+Ashok Urlana, Aditya Saibewar, Bala Mallikarjunarao Garlapati, Charaka Vinayak Kumar,
+Ajeet Kumar Singh, and Srinivasa Rao Chalamala.
+\newblock TrustAI at SemEval-2024 Task 8: A Comprehensive Analysis of Multi-domain
+Machine Generated Text Detection Techniques.
+\newblock In \textit{Proceedings of the 18th International Workshop on Semantic Evaluation},
+2024.
+
+\bibitem{semeval2024}
+Yuxia Wang et al.
+\newblock SemEval-2024 Task 8: Multidomain, Multimodel and Multilingual
+Machine-Generated Text Detection.
+\newblock In \textit{Proceedings of the 18th International Workshop on Semantic Evaluation},
+2024.
+
+\bibitem{sklearn_mnb}
+Scikit-learn developers.
+\newblock \textit{MultinomialNB --- scikit-learn documentation}.
+\newblock Available at: \url{https://scikit-learn.org/stable/modules/generated/sklearn.naive_bayes.MultinomialNB.html}.
+\newblock Accessed: 4 April 2026.
+
+\end{thebibliography}
+
+\end{document}
