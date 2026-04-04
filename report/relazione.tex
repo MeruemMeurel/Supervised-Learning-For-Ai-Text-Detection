@@ -16,8 +16,6 @@
 
 \usepackage{amsmath}
 
-\usepackage[hidelinks]{hyperref}
-
 \title{Rilevamento di testo generato da LLM\\
 \large Replica parziale di esperimenti statistici su SemEval-2024 Task 8}
 \author{Manuel Mauro}
@@ -29,7 +27,7 @@
 
 \section{Introduzione}
 Questo progetto è stato realizzato come esame finale del corso di Intelligenza Artificiale.
-L'obbiettivo è la rilevazione di testi scritti da modelli linguistici, sulla base degli esperimenti descritti da Urlana et al. 2024 \cite{urlana2024}.
+L'obiettivo è la rilevazione di testi scritti da modelli linguistici, sulla base degli esperimenti descritti da Urlana et al. 2024 \cite{urlana2024}.
 In particolare il lavoro è concentrato solo sul \textit{Subtask A monolingual}, ovvero la classificazione binaria tra testi \textit{machine-generated} e \textit{human-written}.
 
 Rispetto al paper di riferimento \cite{urlana2024}, sono stati sperimentati solo due modelli classici di classificazione testuale, \textbf{Naive Bayes} e \textbf{Perceptron}, sostituendo dunque la \textit{Logistic Regression} presente sul paper originale con il Perceptron.
