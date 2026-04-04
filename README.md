@@ -112,6 +112,15 @@ python -m src.visualization.plot_accuracies
 python -m src.visualization.plot_number_of_features
 ```
 
+## Librerie utilizzate
+
+Il progetto è stato sviluppato in **Python** utilizzando principalmente la libreria **scikit-learn** per:
+- costruzione delle feature;
+- addestramento dei modelli;
+- valutazione dei risultati tramite accuracy.
+
+Per la generazione dei grafici è stata utilizzata anche la libreria **matplotlib**.
+
 ### Relazione
 La relazione finale si trova in 
 - `report/relazione.pdf`
